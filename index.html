@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Matrix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="hologram-bg"></div>
+
+    <div class="container">
+        <header>
+            <h1>MEMORY MATRIX</h1>
+            <p style="color:var(--text-muted); margin-bottom: 20px;">Find matching system cores to unlock.</p>
+            <div class="stats">
+                <div class="stat-box">MOVES <br><span id="moves" class="stat-val">0</span></div>
+                <div class="stat-box">TIME <br><span id="time" class="stat-val">0:00</span></div>
+                <div class="stat-box">SCORE <br><span id="score" class="stat-val">0</span></div>
+            </div>
+        </header>
+
+        <main class="grid-container" id="grid"></main>
+
+        <div id="win-modal" class="hidden">
+            <h2>SYSTEM UNLOCKED</h2>
+            <p>Matrix bypassed in <span id="final-moves" style="color:#0ff"></span> moves.</p>
+            <p>Final Score: <span id="final-score" style="color:#ff00ea; font-size: 1.2em; font-weight: bold;"></span></p>
+            <button id="restart-btn">REBOOT MATRIX</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
