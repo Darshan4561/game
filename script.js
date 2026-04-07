@@ -130,15 +130,6 @@ function disableCards() {
     resetBoard();
 }
 
-function swapCardData(cardA, cardB) {
-    let tempIcon = cardA.dataset.icon;
-    cardA.dataset.icon = cardB.dataset.icon;
-    cardA.querySelector('.card-back').innerHTML = cardB.dataset.icon;
-    
-    cardB.dataset.icon = tempIcon;
-    cardB.querySelector('.card-back').innerHTML = tempIcon;
-}
-
 function unflipCards() {
     lockBoard = true;
 
@@ -146,22 +137,7 @@ function unflipCards() {
         firstCard.classList.remove('flipped');
         secondCard.classList.remove('flipped');
         
-        // After they physically flip back, invisibly swap their icons with random unflipped cards!
-        setTimeout(() => {
-            const unflippedCards = Array.from(document.querySelectorAll('.card:not(.matched)'));
-            
-            // Only swap if there are enough unflipped cards to make it confusing
-            if (unflippedCards.length > 2) {
-                // Find random cards to swap with
-                let randomA = unflippedCards[Math.floor(Math.random() * unflippedCards.length)];
-                let randomB = unflippedCards[Math.floor(Math.random() * unflippedCards.length)];
-                
-                swapCardData(firstCard, randomA);
-                swapCardData(secondCard, randomB);
-            }
-            
-            resetBoard();
-        }, 400); // Wait for the visual flip animation to finish
+        resetBoard();
     }, 900); // Wait almost a second so user can memorize before flip
 }
 
